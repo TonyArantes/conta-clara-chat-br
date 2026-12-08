@@ -1,4 +1,4 @@
-# Conta Clara Chat Br
+# Conta Clara Chat BR — Agente Financeiro MCP
 
 Crie uma aplicação web responsiva chamada Agente Financeiro MCP, totalmente em português do Brasil.
 
@@ -6,55 +6,95 @@ O objetivo é simular um assistente financeiro bancário que conversa com o clie
 
 Nesta primeira versão, utilize dados locais fictícios, sem integração real com bancos ou necessidade de chaves de API.
 
-A aplicação deve ter:
+**Aviso: Ambiente demonstrativo — todos os dados apresentados são fictícios.**
 
-Uma interface moderna de chat, com aparência profissional de aplicativo bancário.
+## Sobre o projeto
 
-Uma mensagem inicial do assistente explicando que pode consultar contas, saldos e movimentações.
+O Conta Clara Chat BR foi desenvolvido como parte do desafio da DIO **“Levando o Banco para Onde o Cliente Já Está: Um Agente Financeiro com MCP”**.
 
-Dados fictícios de duas contas bancárias, com nomes, números parcialmente ocultos e saldos.
+A proposta é oferecer uma experiência de atendimento financeiro por meio de uma conversa em português, permitindo que o usuário consulte informações bancárias de maneira simples e objetiva.
 
-Uma lista de transações com data, descrição, categoria e valor.
+## Funcionalidades
 
-Capacidade de responder perguntas como:
+A aplicação possui:
 
-Qual é meu saldo?
+- Interface moderna de chat, com aparência de aplicativo bancário.
+- Dados fictícios de duas contas bancárias.
+- Consulta de saldo total e individual das contas.
+- Consulta das últimas transações.
+- Identificação de gastos por categoria.
+- Consulta de maiores despesas.
+- Respostas em linguagem natural.
+- Apresentação organizada das informações em tabelas.
+- Design responsivo para computador e celular.
 
-Quais foram minhas últimas transações?
+## Origem dos dados
 
-Quanto gastei com alimentação?
+Nesta versão, são utilizados dados locais fictícios (mock data), sem conexão real com instituições financeiras.
 
-Quais são meus maiores gastos?
+A integração com Pluggy MCP e Plaid MCP não foi implementada. A aplicação demonstra a experiência de conversa e está preparada conceitualmente para uma futura evolução com essas integrações.
 
-Apresentação dos resultados em tabelas organizadas dentro da conversa.
+## Integração MCP — configuração planejada
 
-Respostas em português claro e objetivo.
+Para uma futura implementação, foram considerados os seguintes serviços:
 
-Design responsivo para computador e celular.
+### Pluggy MCP
 
-Inclua um aviso visível: “Ambiente demonstrativo — todos os dados apresentados são fictícios.”
+- Servidor: https://mcp.pluggy.ai/mcp
+- Transporte: Streamable HTTP.
+- Configurar o endereço do servidor em um cliente compatível com MCP.
+- Validar a conexão e consultar as ferramentas disponibilizadas.
 
-Importante: nesta etapa, não simule uma conexão real com Pluggy ou Plaid. O objetivo é entregar um chat funcional com dados locais, preparado conceitualmente para uma futura integração via MCP.
+### Plaid MCP — Sandbox
 
-This project was built with [Lovable](https://lovable.dev).
+- Criar uma conta de desenvolvedor na Plaid.
+- Obter Client ID e Secret no ambiente Sandbox.
+- Instalar o `uv`.
+- Configurar o servidor `mcp-server-plaid` utilizando `uvx` e credenciais em variáveis de ambiente.
+- Criar um Item de teste e consultar contas, saldos e transações.
 
-**Live app**: https://conta-clara-chat-br.lovable.app
+**Importante:** essas integrações são etapas planejadas e não estão ativas nesta versão. Nenhuma credencial, token ou senha deve ser publicada no repositório.
 
-## Build with Lovable
+## Desenvolvimento com Lovable
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/41fd0c17-ce56-4846-aee3-132aaa89b909).
+A aplicação foi criada com auxílio da plataforma Lovable, utilizando uma especificação em português para desenvolver um chat financeiro com dados locais fictícios.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Durante os testes, foram solicitados ajustes para melhorar a interpretação das perguntas e permitir respostas com múltiplas informações, incluindo consultas de saldo, transações recentes e despesas por categoria.
 
-## Development
+## Melhoria selecionada
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Foi aprimorada a capacidade do assistente de interpretar perguntas em linguagem natural e responder a solicitações com mais de uma informação, apresentando os resultados de maneira organizada e objetiva.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+## Tecnologias e ferramentas
+
+- Lovable — criação da aplicação.
+- GitHub — versionamento e armazenamento do código.
+- MCP — tecnologia prevista para futuras integrações.
+- Dados locais fictícios — simulação das informações bancárias.
+
+## Aplicação publicada
+
+Acesse a aplicação:
+
+https://conta-clara-chat-br.lovable.app
+
+## Repositório GitHub
+
+https://github.com/TonyArantes/conta-clara-chat-br
+
+## Desenvolvimento local
+
+Para executar o projeto localmente, é necessário ter Node.js e npm instalados.
+
+```bash
+git clone https://github.com/TonyArantes/conta-clara-chat-br.git
+cd conta-clara-chat-br
+npm install
 npm run dev
 ```
+
+## Construído com Lovable
+
+Este projeto foi desenvolvido com [Lovable](https://lovable.dev/).
+
+[Continuar desenvolvendo no Lovable](https://lovable.dev/projects/41fd0c17-ce56-4846-aee3-132aaa89b909).
