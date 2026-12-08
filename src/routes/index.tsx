@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { responder, brl, type Resposta } from "@/lib/financeiro/agente";
+import { responder, brl, type Resposta, type Secao } from "@/lib/financeiro/agente";
 import { contas } from "@/lib/financeiro/dados";
 
 export const Route = createFileRoute("/")({
@@ -24,8 +24,12 @@ const sugestoes = ["Qual é meu saldo?", "Quais foram minhas últimas transaçõ
 const inicial: Msg = {
   autor: "agente",
   resposta: {
-    texto:
-      "Olá! Sou seu Agente Financeiro. Posso consultar suas contas, saldos e movimentações. Pergunte, por exemplo, qual é seu saldo ou quanto gastou com alimentação.",
+    secoes: [
+      {
+        texto:
+          "Olá! Sou seu Agente Financeiro. Posso consultar suas contas, saldos e movimentações. Pergunte, por exemplo, qual é seu saldo ou quanto gastou com alimentação.",
+      },
+    ],
   },
 };
 
@@ -42,7 +46,7 @@ function Index() {
   function enviar(pergunta: string) {
     const p = pergunta.trim();
     if (!p || pensando) return;
-    setMsgs((m) => [...m, { autor: "usuario", resposta: { texto: p } }]);
+    setMsgs((m) => [...m, { autor: "usuario", resposta: { secoes: [{ texto: p }] } }]);
     setTexto("");
     setPensando(true);
     setTimeout(() => {
@@ -127,10 +131,23 @@ function Index() {
 
 function Bolha({ msg }: { msg: Msg }) {
   const usuario = msg.autor === "usuario";
-  const { texto, tabela, rodape } = msg.resposta;
   return (
     <div className={`flex ${usuario ? "justify-end" : "justify-start"}`}>
       <div className={`min-w-0 max-w-[92%] rounded-2xl px-4 py-3 text-sm sm:max-w-[80%] ${usuario ? "rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm bg-muted text-foreground"}`}>
+        {msg.resposta.secoes.map((s, i) => (
+          <div key={i} className={i > 0 ? "mt-3 border-t border-border/60 pt-3" : ""}>
+            <SecaoBloco secao={s} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SecaoBloco({ secao }: { secao: Secao }) {
+  const { texto, tabela, rodape } = secao;
+  return (
+    <>
         <p>{texto}</p>
         {tabela && (
           <div className="mt-3 overflow-x-auto rounded-lg border bg-card">
@@ -155,7 +172,6 @@ function Bolha({ msg }: { msg: Msg }) {
           </div>
         )}
         {rodape && <p className="mt-2 text-xs text-muted-foreground">{rodape}</p>}
-      </div>
-    </div>
+    </>
   );
 }
