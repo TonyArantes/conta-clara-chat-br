@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Agente Financeiro
+- Dados fictícios ficam em src/lib/financeiro/dados.ts e a lógica de respostas em agente.ts — why: isolar a fonte para trocar por um cliente MCP depois sem mexer na UI.
